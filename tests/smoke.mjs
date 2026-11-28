@@ -10,6 +10,13 @@ for (const path of ["/", "/about-us", "/clients", "/candidates", "/contact-us", 
     assert.match(html, /mailto:hello@radicalclinicstaffing\.com/, path);
   }
   if (path === "/admin") assert.match(html, /Admin console unavailable/);
+  if (path === "/") {
+    assert.match(html, /rel="icon"[^>]*href="\/favicon\.ico/);
+    assert.match(html, /rel="icon"[^>]*href="\/icon\.svg/);
+  }
+}
+for (const icon of ["/favicon.ico", "/icon.svg"]) {
+  assert.equal((await fetch(new URL(icon, base))).status, 200, icon);
 }
 for (const image of ["lab-team.jpg", "candidate-bench.jpg", "dei-panel.jpg", "network-abstract.jpg", "hero-assay.jpg"]) {
   assert.equal((await fetch(new URL(`/images/${image}`, base))).status, 200, image);
