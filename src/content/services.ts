@@ -2,16 +2,12 @@ import type { Faq, ProcessStep, Service } from "./types";
 
 /** PLACEHOLDER COPY — Services page. Flagged for client review. */
 export const services = {
-  reviewFlag:
-    "Placeholder copy — written from the source site's structure. Please review and approve before launch.",
-
   hero: {
     eyebrow: "For Start-ups",
     headline: ["Recruitment that reads", "the abstract first."],
     lede:
       "We coordinate every stage of your search: sourcing, scheduling, feedback, debrief facilitation and candidate management. You keep doing science. We'll keep the funnel moving.",
     primaryCta: { label: "Start a search", href: "/contact-us" },
-    secondaryCta: { label: "See how we work", href: "/clients#process" },
     image: {
       src: "/images/network-abstract.jpg",
       alt: "Abstract visualisation of a molecular interaction network with glowing lime and cyan nodes",

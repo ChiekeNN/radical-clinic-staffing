@@ -13,6 +13,7 @@ type HeroProps = {
   primary?: Cta;
   secondary?: Cta;
   image?: { src: string; alt: string };
+  showImageCaption?: boolean;
   children?: ReactNode;
   ticker?: readonly string[];
 };
@@ -24,6 +25,7 @@ export function Hero({
   primary,
   secondary,
   image,
+  showImageCaption = true,
   children,
   ticker,
 }: HeroProps) {
@@ -125,9 +127,11 @@ export function Hero({
                     aria-hidden
                     className="absolute inset-0 bg-gradient-to-t from-petri-950 via-petri-950/25 to-transparent"
                   />
-                  <figcaption className="absolute bottom-4 left-4 right-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-petri-200/80">
-                    Specimen · Cambridge, MA
-                  </figcaption>
+                  {showImageCaption && (
+                    <figcaption className="absolute bottom-4 left-4 right-4 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-petri-200/80">
+                      Specimen · Cambridge, MA
+                    </figcaption>
+                  )}
                 </figure>
               </div>
             </Reveal>

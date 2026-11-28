@@ -11,7 +11,11 @@ for (const path of ["/", "/about-us", "/clients", "/candidates", "/contact-us", 
   }
   if (path === "/admin") assert.match(html, /Admin console unavailable/);
   if (path === "/candidates") assert.doesNotMatch(html, /Placeholder copy — written from the source site/);
-  if (path === "/clients") assert.match(html, /Placeholder copy — written from the source site/);
+  if (path === "/clients") {
+    assert.doesNotMatch(html, /Placeholder copy — written from the source site|See how we work|Specimen · Cambridge, MA/);
+    assert.match(html, /Start a search/);
+  }
+  if (path === "/candidates") assert.match(html, /Specimen · Cambridge, MA/);
   if (path === "/") {
     assert.match(html, /rel="icon"[^>]*href="\/favicon\.ico/);
     assert.match(html, /rel="icon"[^>]*href="\/icon\.svg/);
