@@ -25,4 +25,4 @@ The replacement images in `public/images/` are AI-generated illustrations; repla
 
 ## Copy awaiting sign-off
 
-The `/clients` and `/candidates` copy was reconstructed from the source site's structure and is marked as draft. Home-page testimonials are placeholders. Edit the relevant files in `src/content/` before publishing approved copy.
+The `/clients` and `/candidates` copy was reconstructed from the source site's structure. The `/clients` page remains marked as draft. Home-page testimonials are placeholders. Edit the relevant files in `src/content/` before publishing approved copy.
