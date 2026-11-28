@@ -6,7 +6,7 @@ export const dei = {
       "The best science comes from varied minds. Different training, different backgrounds, different instincts about which experiment to run next — that's not a nice-to-have, it's the mechanism. So DEI isn't a values page here; it's built into every search we run, from how we write the brief to how the panel scores the debrief.",
     image: {
       src: "/images/dei-panel.jpg",
-      alt: "Overhead view of six diverse hands reaching across a shared table with lab notebooks and a microplate",
+      alt: "Illustration of scientists collaborating in a laboratory",
     },
   },
 

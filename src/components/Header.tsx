@@ -11,6 +11,10 @@ import { ButtonLink } from "./primitives/Button";
 
 export function Header() {
   const pathname = usePathname();
+  return <HeaderForPath key={pathname} pathname={pathname} />;
+}
+
+function HeaderForPath({ pathname }: { pathname: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -26,10 +30,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

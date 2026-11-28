@@ -10,7 +10,7 @@ export const contact = {
     eyebrow: "Send a message",
     headline: "Tell us what you're working on.",
     body:
-      "One form, two audiences. Pick which one you are and we'll route you to the right human — usually the same day.",
+      "Whether you're hiring or exploring your next role, email us and we'll get back to you.",
     consentLabel:
       "I consent to Radical Clinic Staffing storing these details so they can reply to me.",
     successTitle: "Message received.",

@@ -6,7 +6,7 @@ export const about = {
       "Radical Clinic Staffing started with a stubborn observation: the best scientists in the world were being recruited by the worst process in the world. We decided to be the correction.",
     image: {
       src: "/images/lab-team.jpg",
-      alt: "Three scientists in white coats in conversation around a bench in a bright biotech start-up laboratory",
+      alt: "Illustration of scientists talking in a biotechnology laboratory",
     },
   },
 
@@ -42,7 +42,7 @@ export const about = {
     eyebrow: "Case studies",
     headline: "Five searches, five different problems, one method.",
     body:
-      "Problem, solution, impact — no adjectives we can't evidence. Managed by our team in the admin console, so these stay current.",
+      "Problem, solution, impact — no adjectives we can't evidence.",
   },
 
   mission: {
