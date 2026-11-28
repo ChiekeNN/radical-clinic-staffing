@@ -11,6 +11,9 @@ for (const path of ["/", "/about-us", "/clients", "/candidates", "/contact-us", 
   }
   if (path === "/admin") assert.match(html, /Admin console unavailable/);
 }
+for (const image of ["lab-team.jpg", "candidate-bench.jpg", "dei-panel.jpg", "network-abstract.jpg", "hero-assay.jpg"]) {
+  assert.equal((await fetch(new URL(`/images/${image}`, base))).status, 200, image);
+}
 assert.equal((await fetch(new URL("/api/health", base))).status, 200);
 for (const [method, path] of [
   ["POST", "/api/contact"], ["POST", "/api/candidates"], ["POST", "/api/newsletter"],

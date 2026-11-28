@@ -12,7 +12,7 @@ export const candidates = {
     secondaryCta: { label: "How we work with you", href: "/candidates#how" },
     image: {
       src: "/images/candidate-bench.jpg",
-      alt: "A research scientist loading a pipette at a laboratory bench under teal and magenta rim lighting",
+      alt: "Illustration of a researcher at a laboratory bench",
     },
     promises: [
       "Your CV is never sent anywhere without your written yes",

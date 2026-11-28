@@ -21,6 +21,8 @@ The database-backed admin console is disabled. Contact and candidate forms and n
 
 Import the repository as a Next.js project and use the default build command (`npm run build`). No database provisioning or migration command is needed. After deployment, check the public pages, email links and `/api/health`.
 
+The replacement images in `public/images/` are AI-generated illustrations; replace them with approved brand imagery as needed.
+
 ## Copy awaiting sign-off
 
 The `/clients` and `/candidates` copy was reconstructed from the source site's structure and is marked as draft. Home-page testimonials are placeholders. Edit the relevant files in `src/content/` before publishing approved copy.

@@ -268,7 +268,7 @@ export default async function HomePage() {
                 />
                 <Image
                   src="/images/dei-panel.jpg"
-                  alt="Overhead view of six diverse hands reaching across a shared table with lab notebooks and a microplate"
+                  alt="Illustration of scientists collaborating in a laboratory"
                   width={860}
                   height={640}
                   sizes="(max-width: 1024px) 92vw, 46vw"
