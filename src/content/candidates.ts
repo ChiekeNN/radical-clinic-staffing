@@ -1,8 +1,5 @@
 /** PLACEHOLDER COPY — Candidates page. Flagged for client review. */
 export const candidates = {
-  reviewFlag:
-    "Placeholder copy — written from the source site's structure. Please review and approve before launch.",
-
   hero: {
     eyebrow: "For Candidates",
     headline: ["You're not looking.", "That's rather the point."],

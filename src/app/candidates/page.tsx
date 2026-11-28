@@ -47,18 +47,6 @@ export default function CandidatesPage() {
         </Reveal>
       </Hero>
 
-      {/* ------------------------------ Review flag ------------------------------ */}
-      <div className="border-b border-amber-glow/40 bg-amber-glow/12">
-        <div className="u-wrap flex flex-wrap items-center gap-3 py-3">
-          <span className="rounded-full bg-amber-glow px-2.5 py-1 font-mono text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink">
-            Draft
-          </span>
-          <p className="text-[0.82rem] font-medium text-[#7a4a00]">
-            {candidates.reviewFlag}
-          </p>
-        </div>
-      </div>
-
       {/* ------------------------------ How we work ------------------------------ */}
       <Section tone="paper" id="how">
         <div

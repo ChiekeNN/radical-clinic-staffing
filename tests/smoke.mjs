@@ -10,6 +10,8 @@ for (const path of ["/", "/about-us", "/clients", "/candidates", "/contact-us", 
     assert.match(html, /mailto:hello@radicalclinicstaffing\.com/, path);
   }
   if (path === "/admin") assert.match(html, /Admin console unavailable/);
+  if (path === "/candidates") assert.doesNotMatch(html, /Placeholder copy — written from the source site/);
+  if (path === "/clients") assert.match(html, /Placeholder copy — written from the source site/);
   if (path === "/") {
     assert.match(html, /rel="icon"[^>]*href="\/favicon\.ico/);
     assert.match(html, /rel="icon"[^>]*href="\/icon\.svg/);
