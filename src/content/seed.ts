@@ -1,9 +1,7 @@
 import type { CaseStudy, Stat, Testimonial } from "./types";
 
 /**
- * Seed records. These are loaded into Postgres on first boot and are also used
- * as a graceful fallback if the database is unreachable, so the marketing site
- * never renders an empty band.
+ * Marketing content displayed directly from the repository.
  */
 
 export const seedStats: Stat[] = [

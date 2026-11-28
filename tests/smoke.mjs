@@ -1,0 +1,24 @@
+// Run against a started production server: npm run test:smoke
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+for (const path of ["/", "/about-us", "/clients", "/candidates", "/contact-us", "/diversity-equity-and-inclusion", "/privacy-policy", "/admin"]) {
+  const response = await fetch(new URL(path, base));
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  if (["/", "/candidates", "/contact-us"].includes(path)) {
+    assert.match(html, /mailto:hello@radicalclinicstaffing\.com/, path);
+  }
+  if (path === "/admin") assert.match(html, /Admin console unavailable/);
+}
+assert.equal((await fetch(new URL("/api/health", base))).status, 200);
+for (const [method, path] of [
+  ["POST", "/api/contact"], ["POST", "/api/candidates"], ["POST", "/api/newsletter"],
+  ["POST", "/api/admin/login"], ["GET", "/api/admin/messages"], ["POST", "/api/admin/stats"],
+  ["PATCH", "/api/admin/stats/1"], ["DELETE", "/api/admin/stats/1"],
+]) {
+  const response = await fetch(new URL(path, base), { method });
+  assert.equal(response.status, 503, `${method} ${path}`);
+  assert.equal((await response.json()).ok, false);
+}
+console.log("Database-free smoke tests passed.");

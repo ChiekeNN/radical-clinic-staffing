@@ -42,7 +42,7 @@ export const about = {
     eyebrow: "Case studies",
     headline: "Five searches, five different problems, one method.",
     body:
-      "Problem, solution, impact — no adjectives we can't evidence. Managed by our team in the admin console, so these stay current.",
+      "Problem, solution, impact — no adjectives we can't evidence.",
   },
 
   mission: {
