@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ------------------------------------------------------------------
+   Radical Clinic Staffing — design tokens
+   Palette derived from fluorescence microscopy:
+   petri teal (dominant) · GFP acid-lime · mCherry magenta · DAPI cyan
+------------------------------------------------------------------- */
+
+@theme {
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* dominant family */
+  --color-petri-50: #e8fbf6;
+  --color-petri-100: #c6f4e9;
+  --color-petri-200: #8ce9d6;
+  --color-petri-300: #4bd9c1;
+  --color-petri-400: #16c4aa;
+  --color-petri-500: #00a88f;
+  --color-petri-600: #008777;
+  --color-petri-700: #046b5f;
+  --color-petri-800: #08514a;
+  --color-petri-900: #063b37;
+  --color-petri-950: #04211f;
+
+  /* full-chroma accents */
+  --color-lime-acid: #c8f531;
+  --color-lime-deep: #9dc400;
+  --color-magenta-hot: #ff2d7e;
+  --color-magenta-deep: #c9005a;
+  --color-cyan-dapi: #14d6f0;
+  --color-amber-glow: #ffb627;
+
+  /* warm + cool neutrals */
+  --color-paper: #f4f1e8;
+  --color-surface: #fffdf7;
+  --color-mist: #e7e2d4;
+  --color-ink: #06110f;
+  --color-ink-soft: #0d211e;
+  --color-slate-cool: #4d5f5c;
+
+  /* semantic */
+  --color-success: #12a06a;
+  --color-warning: #ef8b09;
+  --color-danger: #e33d33;
+  --color-info: #1d90e0;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-petri-900) 12%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05", "ss01";
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-lime-acid);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-magenta-hot);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar drawn in the brand's own language */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-petri-500) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--color-petri-900) 8%, transparent);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      var(--color-petri-400),
+      var(--color-petri-700)
+    );
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      var(--color-lime-acid),
+      var(--color-petri-500)
+    );
+    background-clip: padding-box;
+  }
+}
+
+/* ---------------------------- utilities ---------------------------- */
+
+.u-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .u-wrap {
+    padding-inline: 2rem;
+  }
+}
+
+.u-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* film grain / lab-plate texture overlay */
+.u-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* hex / well-plate grid */
+.u-wells {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--color-petri-500) 34%, transparent) 1.5px,
+    transparent 1.6px
+  );
+  background-size: 26px 26px;
+}
+
+.u-grid-lines {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-petri-900) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-petri-900) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+.u-mesh {
+  background-image: radial-gradient(
+      58% 48% at 12% 18%,
+      color-mix(in oklab, var(--color-petri-400) 55%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      45% 42% at 88% 12%,
+      color-mix(in oklab, var(--color-magenta-hot) 38%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      52% 55% at 72% 88%,
+      color-mix(in oklab, var(--color-cyan-dapi) 34%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      40% 40% at 25% 92%,
+      color-mix(in oklab, var(--color-lime-acid) 34%, transparent) 0%,
+      transparent 60%
+    );
+}
+
+.u-text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-lime-acid) 0%,
+    var(--color-petri-300) 38%,
+    var(--color-cyan-dapi) 68%,
+    var(--color-magenta-hot) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.u-shadow-plate {
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 44px -28px rgba(6, 59, 55, 0.55);
+}
+
+.u-shadow-lift {
+  box-shadow: 0 30px 60px -34px rgba(4, 33, 31, 0.6);
+}
+
+/* animated ticker */
+@keyframes rcs-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.u-marquee {
+  animation: rcs-marquee 38s linear infinite;
+}
+
+@keyframes rcs-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+.u-float {
+  animation: rcs-float 9s ease-in-out infinite;
+}
+
+@keyframes rcs-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.u-orbit {
+  animation: rcs-orbit 46s linear infinite;
+}
+
+@keyframes rcs-pulse-ring {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.u-ping {
+  animation: rcs-pulse-ring 3.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes rcs-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.u-drift {
+  animation: rcs-drift 26s ease-in-out infinite;
+}
+
+.u-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-petri-500) 60%, transparent),
+    color-mix(in oklab, var(--color-magenta-hot) 55%, transparent),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
